@@ -1,0 +1,11 @@
+{
+  "name": "salesiq-livechat",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A LiveChat-inspired usability layer for Zoho SalesIQ",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "release": "node scripts/release.mjs",
+    "test": "node --test tests/release.test.mjs"
+  }
+}
