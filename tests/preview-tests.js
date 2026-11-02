@@ -9,12 +9,20 @@
   const toggle = id => shadow.getElementById(id).click();
   try {
     check(root.classList.contains('siq-lc'), 'chat layout detected');
-    check(getComputedStyle(document.getElementById('chatarea')).backgroundColor === 'rgb(255, 255, 255)', 'light theme applied');
+    check(getComputedStyle(document.getElementById('chatarea')).backgroundColor === 'rgb(21, 23, 33)', 'native dark mode preserved');
+    const copilot = document.getElementById('widget-match-copilot');
+    const profile = document.querySelector('#relinfo .wid-prof-card');
+    check(copilot.getBoundingClientRect().bottom <= profile.getBoundingClientRect().top, 'Match Copilot is above the visitor profile');
+    check(copilot === window.previewCopilot && copilot.parentElement === window.previewCopilotParent, 'widget nodes and iframe parent kept in place');
     input('filter','TESTVISITOR');
     check(document.querySelectorAll('[data-siq-lc-filtered]').length === 2, 'case-insensitive filtering');
     toggle('enabled');
     check(!root.classList.contains('siq-lc') && !document.querySelector('[data-siq-lc-filtered]'), 'disable restores all rows');
+    check(copilot.getBoundingClientRect().top > profile.getBoundingClientRect().top, 'disable restores native sidebar order');
     toggle('enabled'); input('filter','');
+    root.classList.remove('zsiqdark', 'zmNightMode');
+    check(getComputedStyle(document.getElementById('chatarea')).backgroundColor === 'rgb(248, 250, 252)', 'native light mode preserved');
+    root.classList.add('zsiqdark', 'zmNightMode');
     toggle('details');
     check(getComputedStyle(document.getElementById('relinfo')).display === 'none', 'details toggle works');
     toggle('filters');
@@ -27,6 +35,9 @@
     document.getElementById('chat-list').append(row); await wait();
     check(!row.hasAttribute('data-siq-lc-filtered') && shadow.getElementById('count').textContent === '1 of 4 loaded chats', 'newly rendered rows handled');
     row.remove(); shadow.getElementById('reset').click();
+    const replacement = document.createElement('template'); replacement.innerHTML = window.previewSidebarHTML;
+    document.querySelector('#relinfo .relinfo-data-body').replaceWith(replacement.content.firstElementChild); await wait();
+    check(document.getElementById('widget-match-copilot').getBoundingClientRect().bottom <= document.querySelector('#relinfo .wid-prof-card').getBoundingClientRect().top, 'sidebar rerender keeps Match Copilot first');
     const originalPath=location.pathname;
     history.pushState({},'', '/faceit/settings/example'); document.body.append(document.createComment('navigation')); await wait();
     check(!root.classList.contains('siq-lc'), 'settings route excluded');

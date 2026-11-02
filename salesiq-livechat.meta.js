@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         SalesIQ LiveChat
 // @namespace    https://github.com/humphreyyy/salesiq-livechat
-// @version      0.1.0
-// @description  A LiveChat-inspired chat workspace for SalesIQ: clearer messages, readable text and adjustable panels.
+// @version      0.1.1
+// @description  Usability tools for SalesIQ: Match Copilot first, adjustable panels and filtering for loaded chats.
 // @author       humphreyyy
 // @match        https://salesiq.zoho.eu/faceit/*
 // @run-at       document-idle
