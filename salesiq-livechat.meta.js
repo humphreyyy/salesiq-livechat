@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         SalesIQ LiveChat
 // @namespace    https://github.com/humphreyyy/salesiq-livechat
-// @version      0.1.1
+// @version      0.2.0
 // @description  Usability tools for SalesIQ: Match Copilot first, adjustable panels and filtering for loaded chats.
 // @author       humphreyyy
 // @match        https://salesiq.zoho.eu/faceit/*
