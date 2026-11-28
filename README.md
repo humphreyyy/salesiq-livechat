@@ -4,44 +4,39 @@ A personal, LiveChat-inspired view for the FACEIT Zoho SalesIQ workspace. This i
 
 ## Install
 
-1. Install [Tampermonkey from its official site](https://www.tampermonkey.net/). In Chrome, right-click its icon → Manage extension → enable **Allow User Scripts** ([official instructions](https://www.tampermonkey.net/faq.php?q=Q209)).
-2. Sign into GitHub with an account that can read this **private** repository, in the same browser profile as Tampermonkey.
-3. [Install SalesIQ LiveChat](https://github.com/humphreyyy/salesiq-livechat/raw/refs/heads/main/salesiq-livechat.user.js). Tampermonkey should open its installation screen. If it only displays source, use Tampermonkey Dashboard → Utilities → Install from URL with that link.
-4. Reload SalesIQ and open Chats. Use **LiveChat view** at the bottom right for settings.
+1. Install [Tampermonkey from its official site](https://www.tampermonkey.net/) (works in Chrome and Chromium-based browsers such as Aside, Brave, and Edge). Right-click the Tampermonkey extension icon → **Manage extension** → enable **Allow User Scripts** ([official instructions](https://www.tampermonkey.net/faq.php?q=Q209)).
+2. Click [**Install SalesIQ LiveChat**](https://github.com/humphreyyy/salesiq-livechat/raw/refs/heads/main/salesiq-livechat.user.js) (no GitHub sign-in required). Tampermonkey will open its installation screen; if the browser displays raw source instead, open **Tampermonkey Dashboard → Utilities → Install from URL** and paste that link.
+3. Reload SalesIQ and open **Chats**. Use **LiveChat view** at the bottom right to adjust settings or filter loaded chats.
 
-The script runs only at `https://salesiq.zoho.eu/faceit/*`, and styling activates only when a chat list and conversation pane are present. Live view and administration pages retain their native appearance.
+The script runs only at `https://salesiq.zoho.eu/faceit/*` and stays inactive on `/settings/` and non-chat views.
 
 ## Current features
 
-- Match Copilot appears first in the right sidebar, above the visitor profile and other widgets.
-- SalesIQ's native dark/light colors are preserved. Version 0.1.1 removes the light-theme overrides from 0.1.0.
-- Optional 13–18px message text.
-- Optional compact chat list; independently hide chat filters or visitor details to make more room.
-- Search names, IDs and text in **currently loaded** chat rows. This is not a server-wide search.
-- Saved view preferences and a one-click reset. Disable the tools to restore SalesIQ's native sidebar order.
+- **Right sidebar priority**: Match Copilot appears first at the top of `#relinfo` above the visitor profile, with custom FACEIT fields shown above visitor metadata and a tighter label column so values wrap cleanly.
+- **Compact left workspace**: Collapsible `58px` icon rail (expandable via `»` / `« Sidebar`), slide-out far-left navigation (`☰ Menu`), single circular view switcher, and a floating **Operators** popup.
+- **Bot vs. Human split**: Separates bot-handled chats into **Bot chats** and a **Humans / Bots** segmented bar so **Active chats** stays focused on live human support.
+- **1-click Close split button**: Splits the composer `Close ⌄` action into `[ Close | ⌄ ]` so clicking **Close** triggers *Close immediately* in one click while keeping timer options on `⌄`.
+- **5-minute idle highlight & direct close overlay**: Highlights active chats with ≥ 5 minutes of inactivity and overlays a `Idle Nm` badge + `× Close` pill in the chat list while keeping the player name, chat ID, and timestamp clearly visible.
+- **Native theme & controls**: Preserves SalesIQ's native dark/light theme, offers 13–18px message sizing, compact row density, case-insensitive filtering over **currently loaded** chats, and one-click reset/disable.
 
-The sidebar uses CSS visual ordering. Widget nodes stay in their original DOM parents, keeping Vue components and widget iframes intact. Keyboard and screen-reader traversal follow the original DOM order.
-
-This version changes presentation. It does not claim to fix SalesIQ's chat routing, notification delivery, server performance or other backend behavior. Native chat actions, customer data and embedded widgets remain under SalesIQ's control.
+Layout reordering uses CSS visual ordering without moving Vue-owned widget nodes or mutating native text nodes, keeping embedded iframes and SalesIQ controls intact. This script changes UI presentation and client-side shortcuts only; backend chat routing, notifications, and permissions remain under SalesIQ's control.
 
 ## Automatic updates
 
-The userscript declares `@version`, `@updateURL` and `@downloadURL` using [Tampermonkey's supported update mechanism](https://www.tampermonkey.net/documentation.php?q=update_url). The metadata file and script use stable, authenticated **github.com** raw routes rather than an expiring `raw.githubusercontent.com?...token=` link.
+The userscript declares `@version`, `@updateURL` and `@downloadURL` using [Tampermonkey's supported update mechanism](https://www.tampermonkey.net/documentation.php?q=update_url). Both URLs point to public **github.com** raw routes on `main`, so no GitHub account, token, or sign-in is needed.
 
-In Tampermonkey, leave **Check for updates** enabled for this script. Set an update interval other than Never and, if your version exposes it, enable automatic installation of updates. GitHub sign-in must remain valid because the repository is private. Browser cookie policies can affect private downloads; a successful installation alone does not prove a background update works. Use Tampermonkey's **Check for userscript updates** after the next version is published to verify the full path in your browser.
-
-Updates arrive after a **higher version is pushed to `main`**, at Tampermonkey's next scheduled check. The script cannot automatically repair itself when Zoho changes its interface; a maintainer still has to publish a fix. Do not paste GitHub tokens into the script or its URLs. If GitHub sign-in expires, sign in again and retry the update.
+In Tampermonkey, leave **Check for updates** enabled for this script and set an update interval other than Never. Updates arrive automatically after a **higher version is pushed to `main`**, or immediately via **Check for userscript updates** in Tampermonkey.
 
 ## Publish a change
 
 Edit `salesiq-livechat.user.js`, then run with Node.js 22 or later:
 
 ```sh
-npm run release -- 0.1.2
+npm run release -- 0.2.1
 npm run check
 npm test
 git add salesiq-livechat.user.js salesiq-livechat.meta.js package.json
-git commit -m "Release 0.1.2"
+git commit -m "Release 0.2.1"
 git push origin main
 ```
 
